@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sugamya-connect.github.io/sugamya-connect/sitemap.xml
