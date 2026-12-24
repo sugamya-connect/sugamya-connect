@@ -1,0 +1,15 @@
+/* Long-form article inside the news section: comfortable measure for Hindi
+   text, short paragraphs, clear heading steps. Colors come from the site theme. */
+.art { max-width: 34em; overflow-wrap: break-word; }
+.art > h2 { margin-top: 0; }
+.art > p { margin: 0 0 1.1em; }
+.art > h3 {
+  font-size: 1.16em;
+  line-height: 1.35;
+  margin: 1.8em 0 0.6em;
+}
+.art ul.srclist { margin: 0 0 1.2em; padding-left: 1.3em; }
+.art ul.srclist li { margin: 0 0 0.6em; }
+@media (max-width: 480px) {
+  .art > h3 { font-size: 1.08em; }
+}
