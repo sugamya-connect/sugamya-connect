@@ -1,0 +1,239 @@
+/* अध्ययन सामग्री — अलग स्टाइलशीट। बड़े अक्षर, साफ़ कंट्रास्ट, स्पष्ट बॉर्डर। */
+
+:root {
+  --bg: #0b1b14;
+  --panel: #10281d;
+  --ink: #f4f1e6;
+  --ink-soft: #d8d3c2;
+  --gold: #f2b134;
+  --line: #f2b134;
+  --focus: #7fe3ff;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 118.75%; } /* 19px base */
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+  line-height: 1.75;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--gold);
+  color: #10281d;
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  border-radius: 0 0 0.5rem 0;
+  z-index: 10;
+}
+.skip:focus { left: 0; }
+
+.top {
+  padding: 1rem 1rem 0.5rem;
+  max-width: 46rem;
+  margin: 0 auto;
+}
+.brand {
+  margin: 0;
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+}
+
+h1 {
+  font-size: 1.9rem;
+  line-height: 1.3;
+  margin: 0.6rem 0 0.8rem;
+  color: #ffffff;
+}
+
+.lead {
+  color: var(--ink-soft);
+  margin: 0 0 1.6rem;
+}
+
+h2 {
+  font-size: 1.45rem;
+  line-height: 1.35;
+  margin: 2.2rem 0 0.8rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 3px solid var(--line);
+  color: #ffffff;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin: 1.5rem 0 0.6rem;
+  color: var(--gold);
+}
+
+h4 {
+  font-size: 1.1rem;
+  margin: 1.4rem 0 0.5rem;
+  color: #ffffff;
+}
+
+p { margin: 0 0 1rem; }
+
+a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+a:hover { color: #ffd166; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+/* विषय सूची */
+.toc {
+  border: 3px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 0.9rem 1.1rem 1rem;
+  background: var(--panel);
+  margin: 0 0 1rem;
+}
+.toc-h {
+  margin: 0 0 0.6rem;
+  border: 0;
+  padding: 0;
+  font-size: 1.1rem;
+  color: var(--gold);
+}
+.toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+}
+.toc a {
+  display: inline-block;
+  border: 2px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.8rem;
+  text-decoration: none;
+  font-weight: 700;
+  color: var(--ink);
+  background: #0d2418;
+}
+.toc a:hover, .toc a:focus-visible { background: var(--gold); color: #10281d; }
+
+/* विषय */
+.subject {
+  border: 3px solid var(--line);
+  border-radius: 0.9rem;
+  padding: 0.4rem 1.1rem 1.2rem;
+  margin: 1.6rem 0;
+  background: var(--panel);
+}
+.subject > h2 { margin-top: 0.8rem; }
+
+.kind {
+  border: 2px dashed #6f8f7d;
+  border-radius: 0.6rem;
+  padding: 0.2rem 0.9rem 0.9rem;
+  margin: 1rem 0;
+}
+.kind > h3 { margin-top: 0.9rem; }
+
+.empty {
+  color: var(--ink-soft);
+  font-style: normal;
+  border-left: 4px solid var(--gold);
+  padding-left: 0.8rem;
+  margin: 0.4rem 0 0.6rem;
+}
+
+/* सामग्री की सूची */
+.items { list-style: none; margin: 0; padding: 0; }
+.items > li {
+  border: 2px solid var(--line);
+  border-radius: 0.6rem;
+  padding: 0.9rem 1rem 1.1rem;
+  margin: 1rem 0;
+  background: #0d2418;
+}
+.items > li > h4 { margin-top: 0; }
+
+/* प्लेयर */
+.player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.6rem 0 0.4rem;
+}
+.player button {
+  font: inherit;
+  font-weight: 700;
+  min-height: 3rem;
+  min-width: 5.5rem;
+  padding: 0.5rem 0.9rem;
+  border: 3px solid var(--line);
+  border-radius: 0.6rem;
+  background: #123021;
+  color: var(--ink);
+  cursor: pointer;
+}
+.player button:hover { background: var(--gold); color: #10281d; }
+.player button[aria-pressed="true"] { background: var(--gold); color: #10281d; }
+
+.status {
+  margin: 0.2rem 0 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.dl { margin: 0.6rem 0 0.8rem; }
+.dl a { font-weight: 700; }
+
+.fulltext {
+  border-top: 2px solid #6f8f7d;
+  padding-top: 0.9rem;
+  margin-top: 0.6rem;
+}
+.fulltext p:last-child { margin-bottom: 0; }
+
+.back {
+  margin: 2rem 0 0;
+  font-weight: 700;
+}
+
+.foot {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1rem;
+  border-top: 3px solid var(--line);
+  color: var(--ink-soft);
+}
+
+@media (max-width: 30rem) {
+  html { font-size: 112.5%; } /* 18px base, अक्षर बड़े रहें */
+  .toc ul { flex-direction: column; }
+  .toc a { display: block; }
+  .player button { flex: 1 1 30%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
