@@ -539,3 +539,28 @@
     .catch(function () {});
   document.addEventListener('sg-lang', render);
 })();
+
+/* give every icon-bearing control an explicit accessible name */
+(function () {
+  var names = {
+    lang: ['भाषा बदलें: अंग्रेज़ी', 'Switch language to English'],
+    theme: ['थीम बदलें (गहरा या हल्का)', 'Change the theme (dark or light)'],
+    anim: ['एनीमेशन चालू या बंद करें', 'Turn animation on or off'],
+    listen: ['इस पन्ने को पढ़कर सुनाएं', 'Listen to this page'],
+    'listen-stop': ['सुनना बंद करें', 'Stop listening'],
+    share: ['इस पन्ने का लिंक साझा करें', 'Share this page link'],
+    'theme-name': ['थीम चुनें', 'Choose a theme']
+  };
+  function apply() {
+    var en = document.documentElement.getAttribute('data-lang') === 'en';
+    Object.keys(names).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var cur = (el.getAttribute('aria-label') || '').trim();
+      var want = names[id][en ? 1 : 0];
+      if (!cur || /^(Switch language|Change the theme|Turn animation|Listen to this|Stop listening|Share this page|Choose a theme)/.test(cur)) el.setAttribute('aria-label', want);
+    });
+  }
+  apply();
+  document.addEventListener('sg-lang', apply);
+})();
