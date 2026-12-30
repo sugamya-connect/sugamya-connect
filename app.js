@@ -71,6 +71,7 @@
     var cats = document.querySelector('.cats'); if (cats) cats.setAttribute('aria-label', l === 'hi' ? 'समाचार की श्रेणियां' : 'News categories');
     var nav = document.querySelector('.nav'); if (nav) nav.setAttribute('aria-label', l === 'hi' ? 'मुख्य पन्ने' : 'Main pages');
     updateNews(); updateQuiz(); try { updateRole(); } catch (e) {}
+    try { document.dispatchEvent(new CustomEvent('sg-lang')); } catch (e) {}
   }
   function t(el, sel) { var e = el.querySelector(sel); return e; }
   function cur() { return html.getAttribute('data-lang'); }
@@ -455,4 +456,52 @@
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', moveNavBelow);
   else moveNavBelow();
+})();
+/* name gate on the home page */
+(function () {
+  var gate = document.getElementById('name-gate');
+  if (!gate) return;
+  var inp = document.getElementById('ng-n'), btn = document.getElementById('ng-b'), err = document.getElementById('ng-e');
+  var greet = document.getElementById('name-greet');
+  var wrap = [document.querySelector('header'), document.querySelector('main'), document.querySelector('nav'), document.querySelector('footer')];
+  function lang() { return document.documentElement.getAttribute('data-lang') || 'hi'; }
+  function saved() { try { return localStorage.getItem('sg-name') || ''; } catch (e) { return ''; } }
+  function lock(on) {
+    wrap.forEach(function (el) {
+      if (!el) return;
+      if (on) { el.setAttribute('inert', ''); el.setAttribute('aria-hidden', 'true'); }
+      else { el.removeAttribute('inert'); el.removeAttribute('aria-hidden'); }
+    });
+  }
+  function greetText() {
+    var n = saved(); if (!n || !greet) return;
+    greet.textContent = lang() === 'hi' ? 'स्वागत है, ' + n + ' जी' : 'Welcome, ' + n;
+    greet.hidden = false;
+  }
+  function close() {
+    lock(false); gate.hidden = true; greetText();
+    if (greet && !greet.hidden) { try { greet.focus(); } catch (e) {} }
+  }
+  function open() { gate.hidden = false; lock(true); try { inp.focus(); } catch (e) {} }
+  function go() {
+    var v = (inp.value || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (!v) {
+      err.textContent = lang() === 'hi' ? 'कृपया अपना नाम लिखें।' : 'Please type your name.';
+      inp.setAttribute('aria-invalid', 'true');
+      try { inp.focus(); } catch (e) {}
+      return;
+    }
+    inp.value = v;
+    try { localStorage.setItem('sg-name', v); } catch (e) {}
+    err.textContent = ''; inp.removeAttribute('aria-invalid');
+    close();
+  }
+  btn.addEventListener('click', go);
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+  inp.addEventListener('input', function () { if (err.textContent) { err.textContent = ''; inp.removeAttribute('aria-invalid'); } });
+  document.addEventListener('sg-lang', function () {
+    greetText();
+    if (!gate.hidden) err.textContent = '';
+  });
+  if (saved()) { gate.hidden = true; greetText(); } else { open(); }
 })();
