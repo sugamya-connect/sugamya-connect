@@ -42,6 +42,9 @@
     });
     var langBtn = document.getElementById('lang');
     if (langBtn) langBtn.addEventListener('click', function () { setTimeout(themeLabels, 0); });
+    try {
+      new MutationObserver(function () { themeLabels(); }).observe(h, { attributes: true, attributeFilter: ['data-lang'] });
+    } catch (e) {}
     if (b) b.style.display = 'none';
   })();
   var pl = document.getElementById('logo-play'), sp = document.getElementById('logo-stop'), st = document.getElementById('logo-status');
