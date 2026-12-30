@@ -254,3 +254,35 @@ html:not([data-anim="off"]) .biglogo, html:not([data-anim="off"]) .splashlogo { 
 html:not([data-anim="off"]) .foot::before { animation: sunk 2.8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .illus .bob, .illus .sun, .illus .wave, .biglogo, .splashlogo, .foot::before { animation: none !important; } }
 @media (forced-colors: active) { .illus, .support { border: 2px solid CanvasText; } }
+
+/* ---- थीम (रंग) ---- */
+html[data-theme] body { background: var(--bg); color: var(--ink); }
+html[data-theme] .nav { background: var(--nav); }
+html[data-theme] .navlink, html[data-theme] .lang, html[data-theme] .cta, html[data-theme] .cat, html[data-theme] .opt { background: var(--btn); color: var(--ink); border-color: var(--ink); }
+html[data-theme] .navlink[aria-current="page"], html[data-theme] .cat[aria-pressed="true"], html[data-theme] .opt[aria-pressed="true"] { background: var(--ink); color: var(--btn); }
+html[data-theme] .tile, html[data-theme] .values li, html[data-theme] .tone0, html[data-theme] .tone1, html[data-theme] .tone2, html[data-theme] .tone3 { background: var(--panel); color: var(--ink); }
+html[data-theme] .tile:hover, html[data-theme] .tile:focus-visible { background: var(--nav); }
+html[data-theme] .hero { background: var(--hero); color: var(--hero-ink); }
+html[data-theme] .hero .cta, html[data-theme] .hero .kicker { color: var(--hero-ink); border-color: var(--hero-ink); }
+html[data-theme] .lead, html[data-theme] .tt, html[data-theme] .kick-s, html[data-theme] .status, html[data-theme] .count, html[data-theme] .meta, html[data-theme] .orig, html[data-theme] .fig figcaption { color: var(--ink2); }
+html[data-theme] a { color: var(--link); }
+html[data-theme] a:focus-visible, html[data-theme] button:focus-visible, html[data-theme] select:focus-visible, html[data-theme] pre:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+html[data-theme] .skip { background: var(--ink); color: var(--btn); }
+html[data-theme] .fig img { background: var(--panel); }
+html[data-theme] .news-item, html[data-theme] .card, html[data-theme] .panel { border-color: var(--ink2); }
+html[data-theme] .theme-pick { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+html[data-theme] .theme-pick select, html[data-theme] .theme-pick { color: var(--ink); }
+html[data-theme] .theme-pick select { min-height: 44px; padding: 8px 12px; border: 2px solid var(--ink); border-radius: 12px; background: var(--btn); color: var(--ink); font: inherit; font-weight: 600; }
+.theme-pick { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.theme-pick select { min-height: 44px; padding: 8px 12px; border: 2px solid #251f21; border-radius: 12px; background: #fff; color: #251f21; font: inherit; font-weight: 600; }
+.theme-status { margin: 0; }
+html[data-theme="rose"] { --bg:#fff5f7; --panel:#ffe1e8; --ink:#3b0d1b; --ink2:#5c2434; --nav:#f7c6d3; --btn:#fff5f7; --link:#c2185b; --hero:#7a1030; --hero-ink:#ffffff; }
+html[data-theme="green"] { --bg:#f2fbf4; --panel:#dcf3e2; --ink:#0e2b16; --ink2:#2b4a34; --nav:#bfe6c8; --btn:#f2fbf4; --link:#1b7f3b; --hero:#0e3d1e; --hero-ink:#ffffff; }
+html[data-theme="red"] { --bg:#fff6f5; --panel:#ffe0dc; --ink:#3a0f0b; --ink2:#5a2a25; --nav:#f8c9c2; --btn:#fff6f5; --link:#b3261e; --hero:#6b1410; --hero-ink:#ffffff; }
+html[data-theme="blue"] { --bg:#f4f8ff; --panel:#dde9ff; --ink:#0b1f3a; --ink2:#25405f; --nav:#c3d7fb; --btn:#f4f8ff; --link:#1a4fb0; --hero:#0c2a5e; --hero-ink:#ffffff; }
+html[data-theme="purple"] { --bg:#f8f4ff; --panel:#e8dcff; --ink:#25103f; --ink2:#432a5e; --nav:#d6c4f7; --btn:#f8f4ff; --link:#6a35c0; --hero:#38196b; --hero-ink:#ffffff; }
+html[data-theme="orange"] { --bg:#fff8f0; --panel:#ffe6cc; --ink:#3a1d05; --ink2:#5b3a1f; --nav:#fbd3a6; --btn:#fff8f0; --link:#b45309; --hero:#6b2f05; --hero-ink:#ffffff; }
+html[data-theme="teal"] { --bg:#f0fbfb; --panel:#d5f2f2; --ink:#08302f; --ink2:#1f4b4a; --nav:#b3e6e6; --btn:#f0fbfb; --link:#0e7c7b; --hero:#083f3e; --hero-ink:#ffffff; }
+html[data-theme="brown"] { --bg:#fbf7f2; --panel:#efe0cf; --ink:#2e1d10; --ink2:#4d3626; --nav:#e0c9b0; --btn:#fbf7f2; --link:#7a4a22; --hero:#43260f; --hero-ink:#ffffff; }
+html[data-theme="grey"] { --bg:#f7f7f8; --panel:#e7e7ea; --ink:#1c1c20; --ink2:#3a3a42; --nav:#d5d5db; --btn:#f7f7f8; --link:#4a4a55; --hero:#232329; --hero-ink:#ffffff; }
+html[data-theme="black"] { --bg:#121214; --panel:#1f1f24; --ink:#f5f5f7; --ink2:#cfcfd6; --nav:#3a3a44; --btn:#121214; --link:#ffd166; --hero:#0a0a0c; --hero-ink:#121214; }
