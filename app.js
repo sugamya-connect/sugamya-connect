@@ -420,3 +420,25 @@
     sync();
   });
 })();
+
+/* साउंड शेयर बटन */
+(function () {
+  var btns = document.querySelectorAll('[data-share]');
+  if (!btns.length) return;
+  var st = document.getElementById('share-status');
+  function say(m) { if (st) st.textContent = m; }
+  Array.prototype.forEach.call(btns, function (b) {
+    b.addEventListener('click', function () {
+      var url = new URL(b.getAttribute('data-share'), location.href).href;
+      var title = b.getAttribute('data-share-title') || document.title;
+      function copy() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () { say('लिंक कॉपी हो गया। / Link copied.'); }, function () { say(url); });
+        } else { say(url); }
+      }
+      if (navigator.share) {
+        navigator.share({ title: title, url: url }).then(function () { say(''); }, function (e) { if (e && e.name === 'AbortError') return; copy(); });
+      } else { copy(); }
+    });
+  });
+})();
