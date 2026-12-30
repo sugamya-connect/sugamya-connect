@@ -252,7 +252,7 @@ html:not([data-anim="off"]) .illus .sun { animation: sunk 3.5s ease-in-out infin
 html:not([data-anim="off"]) .illus .wave { animation: wavek 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: left center; }
 html:not([data-anim="off"]) .biglogo, html:not([data-anim="off"]) .splashlogo { animation: bobk 5s ease-in-out infinite; }
 html:not([data-anim="off"]) .foot::before { animation: sunk 2.8s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .illus .bob, .illus .sun, .illus .wave, .biglogo, .splashlogo, .foot::before { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .illus, .illus *, .biglogo, .splashlogo, .foot::before { animation: none !important; transform: none !important; } }
 @media (forced-colors: active) { .illus, .support { border: 2px solid CanvasText; } }
 
 /* ---- थीम (रंग) ---- */
@@ -314,13 +314,13 @@ html[data-theme="black"] { --bg:#121214; --panel:#1f1f24; --ink:#f5f5f7; --ink2:
 @keyframes floatk { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 @keyframes glowk { 0%,100% { opacity: 1; } 50% { opacity: .72; } }
 @keyframes driftk { 0%,100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
-html:not([data-anim="off"]) .illfig .illus { animation: floatk 7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-html:not([data-anim="off"]) .illfig .illus circle { animation: glowk 5.5s ease-in-out infinite; }
-html:not([data-anim="off"]) .illfig .illus .bob { animation: bobk 4.2s ease-in-out infinite; }
-html:not([data-anim="off"]) .illfig .illus .sun { animation: sunk 4.5s ease-in-out infinite; }
-html:not([data-anim="off"]) .illfig .illus .wave { animation: wavek 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: left center; }
-html:not([data-anim="off"]) .illfig .illus .biglogo { animation: floatk 8s ease-in-out infinite; }
-html[data-anim="off"] .illfig .illus, html[data-anim="off"] .illfig .illus * { animation: none !important; transform: none !important; }
+html:not([data-anim="off"]) .illus { animation: floatk 7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+html:not([data-anim="off"]) .illus circle { animation: glowk 5.5s ease-in-out infinite; }
+html:not([data-anim="off"]) .illus .bob { animation: bobk 4.2s ease-in-out infinite; }
+html:not([data-anim="off"]) .illus .sun { animation: sunk 4.5s ease-in-out infinite; }
+html:not([data-anim="off"]) .illus .wave { animation: wavek 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: left center; }
+html:not([data-anim="off"]) .illus .biglogo { animation: floatk 8s ease-in-out infinite; }
+html[data-anim="off"] .illus, html[data-anim="off"] .illus *, html[data-anim="off"] .biglogo, html[data-anim="off"] .splashlogo { animation: none !important; transform: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .illfig .illus, .illfig .illus * { animation: none !important; transform: none !important; }
 }
