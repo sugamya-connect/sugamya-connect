@@ -465,7 +465,7 @@
   var greet = document.getElementById('name-greet');
   var wrap = [document.querySelector('header'), document.querySelector('main'), document.querySelector('nav'), document.querySelector('footer')];
   function lang() { return document.documentElement.getAttribute('data-lang') || 'hi'; }
-  function saved() { try { return localStorage.getItem('sg-name') || ''; } catch (e) { return ''; } }
+  var visitor = '';  /* kept in memory only for this page load; nothing is stored */
   function lock(on) {
     wrap.forEach(function (el) {
       if (!el) return;
@@ -474,7 +474,7 @@
     });
   }
   function greetText() {
-    var n = saved(); if (!n || !greet) return;
+    var n = visitor; if (!n || !greet) return;
     greet.textContent = lang() === 'hi' ? 'स्वागत है, ' + n + ' जी' : 'Welcome, ' + n;
     greet.hidden = false;
   }
@@ -492,7 +492,7 @@
       return;
     }
     inp.value = v;
-    try { localStorage.setItem('sg-name', v); } catch (e) {}
+    visitor = v;
     err.textContent = ''; inp.removeAttribute('aria-invalid');
     close();
   }
@@ -503,5 +503,5 @@
     greetText();
     if (!gate.hidden) err.textContent = '';
   });
-  if (saved()) { gate.hidden = true; greetText(); } else { open(); }
+  open();
 })();
