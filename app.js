@@ -133,10 +133,10 @@
   rb.forEach(function (b) { b.addEventListener('click', function () {
     role = b; applyRole();
     rb.forEach(function (x) { x.setAttribute('aria-expanded', x === b ? 'true' : 'false'); });
-    ag.checked = false; jb.disabled = true; jf.hidden = true;
+    if (ag) ag.checked = false; if (jb) jb.disabled = true; if (jf) jf.hidden = true;
     updateRole();
     var tb = document.getElementById('termsbox'); if (tb) tb.setAttribute('data-role', b.getAttribute('data-r')); if (tb) tb.scrollTop = 0;
-    terms.hidden = false; terms.focus(); terms.scrollIntoView({ block: 'start' });
+    if (terms) { terms.hidden = false; terms.focus(); terms.scrollIntoView({ block: 'start' }); }
   }); });
   var rm = /[?&]role=(volunteer|helper|tester|collaborate)\b/.exec(location.search);
   if (rm) { var rt = document.querySelector('.rolebtn[data-r="' + rm[1] + '"]'); if (rt) rt.click(); }
