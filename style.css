@@ -309,3 +309,18 @@ html[data-theme="black"] { --bg:#121214; --panel:#1f1f24; --ink:#f5f5f7; --ink2:
 .cards.sounds { grid-template-columns: 1fr; }
 .card.sound audio { width: 100%; margin: 8px 0; }
 .card.sound .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; }
+
+/* हर पेज की सजावटी ड्राइंग में धीमी हरकत — सिर्फ़ जब एनीमेशन चालू हो */
+@keyframes floatk { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes glowk { 0%,100% { opacity: 1; } 50% { opacity: .72; } }
+@keyframes driftk { 0%,100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+html:not([data-anim="off"]) .illfig .illus { animation: floatk 7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+html:not([data-anim="off"]) .illfig .illus circle { animation: glowk 5.5s ease-in-out infinite; }
+html:not([data-anim="off"]) .illfig .illus .bob { animation: bobk 4.2s ease-in-out infinite; }
+html:not([data-anim="off"]) .illfig .illus .sun { animation: sunk 4.5s ease-in-out infinite; }
+html:not([data-anim="off"]) .illfig .illus .wave { animation: wavek 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: left center; }
+html:not([data-anim="off"]) .illfig .illus .biglogo { animation: floatk 8s ease-in-out infinite; }
+html[data-anim="off"] .illfig .illus, html[data-anim="off"] .illfig .illus * { animation: none !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .illfig .illus, .illfig .illus * { animation: none !important; transform: none !important; }
+}
