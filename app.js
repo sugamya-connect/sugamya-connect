@@ -505,3 +505,37 @@
   });
   open();
 })();
+
+/* last updated line: date comes from updated.json, which tools/updated.mjs builds from git history */
+(function () {
+  var foot = document.querySelector('footer.foot');
+  var link = document.querySelector('link[rel="stylesheet"]');
+  if (!foot || !link || !window.fetch) return;
+  var rootUrl = link.href.replace(/[^/]*$/, '');
+  var rootPath = new URL(rootUrl).pathname;
+  var key = location.pathname.replace(rootPath, '/');
+  if (key.slice(-10) === 'index.html') key = key.slice(0, -10);
+  if (key.charAt(0) !== '/') key = '/' + key;
+  var dates = null;
+  function render() {
+    if (!dates) return;
+    var d = dates[key];
+    var p = document.getElementById('last-updated');
+    if (!d) { if (p) p.textContent = ''; return; }
+    if (!p) {
+      p = document.createElement('p');
+      p.id = 'last-updated';
+      p.className = 'lu';
+      p.style.fontSize = '0.9rem';
+      p.style.opacity = '0.85';
+      foot.appendChild(p);
+    }
+    var hi = document.documentElement.getAttribute('data-lang') !== 'en';
+    p.textContent = (hi ? 'अंतिम अद्यतन: ' : 'Last updated: ') + (hi ? d.hi : d.en);
+  }
+  fetch(rootUrl + 'updated.json', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { if (j && j.pages) { dates = j.pages; render(); } })
+    .catch(function () {});
+  document.addEventListener('sg-lang', render);
+})();
