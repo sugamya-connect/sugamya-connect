@@ -442,3 +442,17 @@
     });
   });
 })();
+
+/* मुख्य मेन्यू सामग्री के बाद — स्क्रीन रीडर और दिखने, दोनों में */
+(function () {
+  var moveNavBelow = function () {
+    var nav = document.querySelector('nav.nav');
+    var main = document.getElementById('main');
+    if (!nav || !main) return;
+    if (nav.parentNode !== main.parentNode) return;
+    if (nav.previousElementSibling === main) return;
+    main.parentNode.insertBefore(nav, main.nextSibling);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', moveNavBelow);
+  else moveNavBelow();
+})();
