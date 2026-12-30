@@ -9,6 +9,41 @@
     try { localStorage.setItem('sg-theme', light ? 'light' : 'dark'); } catch (e) {}
     sync();
   });
+  // ---- रंग-थीम चुनने वाला मेन्यू ----
+  var THEMES = [['','डिफ़ॉल्ट','Default'],['rose','गुलाबी','Rose'],['green','हरा','Green'],['red','लाल','Red'],['blue','नीला','Blue'],['purple','बैंगनी','Purple'],['orange','नारंगी','Orange'],['teal','फ़िरोज़ी','Teal'],['brown','भूरा','Brown'],['grey','धूसर','Grey'],['black','काला','Black']];
+  var tsel = null, tstatus = null;
+  function curLang() { return h.getAttribute('data-lang') || 'hi'; }
+  function themeLabels() {
+    if (!tsel) return;
+    var i = curLang() === 'en' ? 2 : 1;
+    for (var k = 0; k < tsel.options.length; k++) tsel.options[k].textContent = THEMES[k][i];
+  }
+  function applyTheme(name) {
+    if (name) h.setAttribute('data-theme', name); else h.removeAttribute('data-theme');
+    try { localStorage.setItem('sg-theme-name', name || ''); } catch (e) {}
+  }
+  try { var savedTheme = localStorage.getItem('sg-theme-name'); if (savedTheme) h.setAttribute('data-theme', savedTheme); } catch (e) {}
+  (function buildThemePicker() {
+    var top = document.querySelector('.top');
+    if (!top || document.getElementById('theme-select')) return;
+    var wrap = document.createElement('div'); wrap.className = 'theme-pick';
+    var lab = document.createElement('label'); lab.setAttribute('for', 'theme-select');
+    lab.innerHTML = '<span data-l="hi" lang="hi">थीम चुनें</span><span data-l="en" lang="en">Choose theme</span>';
+    tsel = document.createElement('select'); tsel.id = 'theme-select';
+    THEMES.forEach(function (t) { var o = document.createElement('option'); o.value = t[0]; tsel.appendChild(o); });
+    tstatus = document.createElement('p'); tstatus.className = 'theme-status vh'; tstatus.setAttribute('role', 'status'); tstatus.setAttribute('aria-live', 'polite');
+    wrap.appendChild(lab); wrap.appendChild(tsel); top.appendChild(wrap); top.appendChild(tstatus);
+    themeLabels();
+    try { tsel.value = localStorage.getItem('sg-theme-name') || ''; } catch (e) {}
+    tsel.addEventListener('change', function () {
+      applyTheme(tsel.value);
+      var nm = tsel.options[tsel.selectedIndex].textContent;
+      tstatus.textContent = curLang() === 'hi' ? ('थीम बदल गई: ' + nm) : ('Theme changed to ' + nm);
+    });
+    var langBtn = document.getElementById('lang');
+    if (langBtn) langBtn.addEventListener('click', function () { setTimeout(themeLabels, 0); });
+    if (b) b.style.display = 'none';
+  })();
   var pl = document.getElementById('logo-play'), sp = document.getElementById('logo-stop'), st = document.getElementById('logo-status');
   if (pl && 'speechSynthesis' in window) {
     var lang = function () { return h.getAttribute('data-lang') || 'hi'; };
