@@ -243,3 +243,5 @@ html[data-lang="hi"] [data-l="en"], html[data-lang="en"] [data-l="hi"] { display
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .lang { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border: 2px solid var(--gold); border-radius: 999px; background: #0d2418; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
 .lang:hover, .lang:focus-visible { background: var(--gold); color: #10281d; }
+
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
