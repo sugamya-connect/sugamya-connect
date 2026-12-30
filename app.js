@@ -426,7 +426,7 @@
 (function () {
   var btns = document.querySelectorAll('[data-share]');
   if (!btns.length) return;
-  var st = document.getElementById('share-status');
+  var st = document.getElementById('share-status-2') || document.getElementById('share-status');
   function say(m) { if (st) st.textContent = m; }
   Array.prototype.forEach.call(btns, function (b) {
     b.addEventListener('click', function () {
