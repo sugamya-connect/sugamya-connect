@@ -122,3 +122,21 @@
     init();
   }
 })();
+
+/* भाषा बदलना */
+(function () {
+  var h = document.documentElement;
+  var btn = document.getElementById('lang');
+  var T = {hi: 'अध्ययन सामग्री | सुगम्य कनेक्ट', en: 'Study material | Sugamya Connect'};
+  function setLang(l) {
+    h.setAttribute('data-lang', l);
+    h.setAttribute('lang', l);
+    document.title = T[l] || T.hi;
+    if (btn) btn.setAttribute('aria-label', l === 'hi' ? 'Switch language to English' : 'भाषा हिन्दी में बदलें');
+    try { localStorage.setItem('sg-lang', l); } catch (e) {}
+  }
+  try { var saved = localStorage.getItem('sg-lang'); if (saved === 'en') setLang('en'); } catch (e) {}
+  if (btn) btn.addEventListener('click', function () {
+    setLang(h.getAttribute('data-lang') === 'en' ? 'hi' : 'en');
+  });
+})();
