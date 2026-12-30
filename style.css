@@ -286,3 +286,8 @@ html[data-theme="teal"] { --bg:#f0fbfb; --panel:#d5f2f2; --ink:#08302f; --ink2:#
 html[data-theme="brown"] { --bg:#fbf7f2; --panel:#efe0cf; --ink:#2e1d10; --ink2:#4d3626; --nav:#e0c9b0; --btn:#fbf7f2; --link:#7a4a22; --hero:#43260f; --hero-ink:#ffffff; }
 html[data-theme="grey"] { --bg:#f7f7f8; --panel:#e7e7ea; --ink:#1c1c20; --ink2:#3a3a42; --nav:#d5d5db; --btn:#f7f7f8; --link:#4a4a55; --hero:#232329; --hero-ink:#ffffff; }
 html[data-theme="black"] { --bg:#121214; --panel:#1f1f24; --ink:#f5f5f7; --ink2:#cfcfd6; --nav:#3a3a44; --btn:#121214; --link:#ffd166; --hero:#0a0a0c; --hero-ink:#121214; }
+
+/* थीम चुनने वाला बैज — हर हेडर पर साफ़ दिखे */
+.top .theme-pick { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; background: #ffffff; color: #251f21; padding: 6px 10px; border: 2px solid #251f21; border-radius: 16px; }
+.top .theme-pick label { color: #251f21; font-weight: 700; }
+.top .theme-pick select { border-color: #251f21; background: #ffffff; color: #251f21; }
